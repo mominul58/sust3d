@@ -20,3 +20,5 @@ Entries named "Campus building" have no name on OpenStreetMap yet.
 
 Map data in `campus-data.js` and the footprints in `buildings.js` are © OpenStreetMap contributors, available under the Open Database Licence (ODbL) 1.0. Keep that credit visible. 3D engine: three.js (MIT, see `lib/three-LICENSE.txt`).
 Hill heights, trees, people, vehicles and most floor counts are estimated or symbolic.
+
+Tree shapes, leaf, bark and grass textures: EZ-Tree by Dan Greenheck (MIT, see `lib/ez-tree-LICENSE.txt`). People: shaped from the MakeHuman base mesh (CC0).
