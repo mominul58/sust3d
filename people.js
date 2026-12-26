@@ -1,10 +1,10 @@
 // Walking people. Bodies and clothes shaped from MakeHuman's base mesh (CC0), eight steps per walk cycle.
 import * as THREE from 'three';
 const BASE = new URL('./assets/', import.meta.url).href, CYCLE = 1.42; // metres per two steps
-const MAN = [[[0, 2222, 12600, 34088], [140744, 361, 1857, 5160]], [[163232, 2237, 12600, 34148], [304756, 366, 1845, 5156]], [[327480, 2276, 12597, 34300], [471028, 376, 1848, 5200]]];
+const MAN = [[[0, 2222, 12600, 34088], [140744, 361, 1857, 5160]], [[163232, 2249, 12597, 34192], [305376, 372, 1854, 5196]], [[328428, 2289, 12600, 34356], [472656, 388, 1860, 5272]]];
 const SHIRT = ['#7f93ad', '#c9c6ba', '#4e5d6e', '#8c4a45', '#5f7a66', '#b9a37c', '#39424f', '#a9b8c4', '#6b5a78', '#d6d3c8'], KURTA = ['#e6e2d6', '#c9d2d8', '#8fa0a8', '#d8c9a8', '#6f7f86'], KAMEEZ = ['#9c3d56', '#3f6f7c', '#c28a3c', '#5b4a7c', '#a8584a', '#3f7a5c', '#c77f94', '#34466e'], DARK = ['#2b3240', '#3a3a3c', '#54503f', '#232832', '#4a4038'], PALE = ['#dcd8cc', '#c8c4b8', '#e8e4da'], SCARF = ['#1d1b1e', '#cbb48c', '#8c5564', '#d9d2c2', '#3a4a62', '#6a4a3a'];
 export async function makePeople(n, rnd, phone) {
-  const buf = await fetch(BASE + 'people.bin').then(r => r.arrayBuffer()), group = new THREE.Group(), q = new THREE.Color(), pick = a => new THREE.Color(a[rnd() * a.length | 0]);
+  const buf = await fetch(BASE + 'people.bin?v=4').then(r => r.arrayBuffer()), group = new THREE.Group(), q = new THREE.Color(), pick = a => new THREE.Color(a[rnd() * a.length | 0]);
   const mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }), dep = new THREE.MeshDepthMaterial();
   const blend = s => { s.vertexShader = 'attribute vec3 p2; attribute float iF;\n' + s.vertexShader.replace('#include <begin_vertex>', 'vec3 transformed=mix(position,p2,iF);'); };
   mat.onBeforeCompile = s => { blend(s); s.vertexShader = 'attribute float ty; attribute vec3 iA; attribute vec3 iB; attribute vec3 iS;\n' + s.vertexShader.replace('#include <color_vertex>', 'vColor.rgb=color*(ty<.5?vec3(1.):ty<1.5?iA:ty<2.5?iB:iS);'); };

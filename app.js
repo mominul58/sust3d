@@ -1,7 +1,7 @@
 // SUST 3D campus. Geometry: campus-data.js. Buildings (names, floors, looks): buildings.js.
 import * as THREE from 'three';
 import { MapControls } from './lib/MapControls.js';
-import { makePeople } from './people.js';
+import { makePeople } from './people.js?v=4';
 import { makeTrees, makeTufts, loadGrass } from './trees.js';
 
 const C = window.CAMPUS, B = window.BUILDINGS;
