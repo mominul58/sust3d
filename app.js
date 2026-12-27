@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { MapControls } from './lib/MapControls.js';
 import { makePeople } from './people.js?v=4';
-import { buildLandmarks } from './landmarks.js?v=5';
+import { buildLandmarks } from './landmarks.js?v=6';
 import { makeTrees, makeTufts, loadGrass } from './trees.js';
 
 const C = window.CAMPUS, B = window.BUILDINGS;
@@ -286,7 +286,8 @@ async function build() {
       else { const gn = col('#1f7043'), dg = col('#17522f'); b.box(-.35, 0, .38, 1.7, 1.28, .62, 0, gn); b.box(.72, 0, .42, .55, .95, .6, 0, gn); b.box(1.08, 0, .5, .25, .55, .5, 0, dg); for (const [x, y] of [[-1.12, .58], [-1.12, -.58], [.1, .6], [.1, -.6], [.78, .48], [.78, -.48]]) b.box(x, y, 1, .07, .07, .75, 0, dg); b.box(-1.12, 0, 1, .06, 1.2, .74, 0, dg); b.box(-.45, 0, .95, 1.1, 1.15, .1, 0, k); b.box(-.98, 0, 1.0, .1, 1.1, .5, 0, k); b.box(-.18, 0, 1.74, 2.1, 1.32, .12, 0, dg); b.box(1.2, 0, .85, .06, .2, .2, 0, col('#fff3cf')); for (const s of [-1, 1]) wheel(-.78, s * .6, .27); wheel(.98, 0, .27); }
       return new THREE.Mesh(b.geo(), vm); };
   try { await Promise.race([Promise.all([document.fonts.load('700 40px "Anek Bangla"', 'শাহজালাল SUST'), document.fonts.load('800 40px "Anek Bangla"', 'SUST'), document.fonts.load('700 40px Tinos', 'SUST')]), new Promise(r => setTimeout(r, 2500))]); } catch { /* fallback fonts */ }
-  const LMK = buildLandmarks({ Bag, C, B, col, add, canvas, tex, hAt, along, len, K, KL, grassT, lit, rnd, phone, inside, pts, circle, car, scene });
+  const logo = await new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = new URL('./assets/logo.webp', import.meta.url).href; });
+  const LMK = buildLandmarks({ Bag, C, B, col, add, canvas, tex, hAt, along, len, K, KL, grassT, lit, rnd, phone, inside, pts, circle, car, scene, logo });
   // Chetona '71 stand-in
   { const [x, y] = C.chetona, br = col('#5b4a35'); [[4.6, .5], [3.6, 1], [2.6, 1.5]].forEach(([r, z]) => { const cc = circle(x, y, r, 28); for (let i = 0; i < 28; i++) S.wall(cc[i], cc[(i + 1) % 28], 0, z, 0, 0, 0, 0, brick2); S.flat([cc], z, brick); });
     for (const s of [-1, 1]) { const X = x + s * .75; S.box(X, y, 1.5, .85, .6, 1.7, .1 * s, br); S.box(X, y, 3.2, 1.05, .6, 1.3, .1 * s, br); S.box(X, y, 4.55, .5, .5, .6, 0, br); } S.box(x - 1.5, y, 3.9, .28, .28, 2.4, 0, br); S.box(x + .75, y - .5, 3.6, .9, .25, .6, 0, br); }
@@ -308,7 +309,7 @@ async function build() {
   const clear = (x, y) => off(x, y) || LMK.nearWall(x, y) || kd(x, y) < 12.4 || Math.hypot(x - rx, y - ry) < 19 || (x > 33 && x < 53 && y > -9 && y < 14) || (x > -34 && x < -14 && y > -46 && y < -15) || (Math.abs(x - C.gate[0]) < 40 && y > C.gate[1] - 60 && y < C.gate[1] + 14) || C.hwy.some(r => { r.b ||= pts(r[0]); return inside(r.b, x, y); });
   for (let i = 0; i < TR.length; i += 3) { const x = TR[i] / 10, y = TR[i + 1] / 10, k = TR[i + 2]; if (rnd() < keep && !clear(x, y)) put(x, y, k === 1 ? 3 : k === 2 ? 2 : rnd() < .5 ? 0 : 1, (HB && hAt(x, y) < .5 && inside(CP, x, y) && k !== 1 ? .92 : .74) + rnd() * .6); }
   { const ok = d => C.kiloGaps.some(([a, b]) => d > a + 3 && d < b - 3); // tree rows along Kilo Road
-    for (let d = 9; d < KL - 26; d += 7.6) if (ok(d)) { const [x, y, dx, dy] = along(K, d); put(x + dy * 6.9, y - dx * 6.9, rnd() < .5 ? 0 : 1, 1.12 + rnd() * .22); }
+    for (let d = 9; d < KL - 26; d += 7.6) if (ok(d)) { const [x, y, dx, dy] = along(K, d); put(x + dy * 6.9, y - dx * 6.9, (rnd(), 1), 1.12 + rnd() * .22); }
     for (let d = 13; d < KL - 26; d += 9) { const [x, y, dx, dy] = along(K, d), X = x - dy * 7.4, Y = y + dx * 7.4; if (C.verge.some(r => { r.b ||= pts(r[0]); return inside(r.b, X, Y); })) put(X, Y, d % 4 < 1 ? 3 : rnd() < .5 ? 0 : 1, .8 + rnd() * .3); } }
   trees = await makeTrees(TL0, { sway, phone, rnd, tints: [['#fbe4cf', '#ecdcb4', '#ddd3b4', '#ffe6ae'], ['#f3dfcc', '#dcd4bc', '#cdcbb0'], ['#eee3c4', '#d8d3b8', '#f7e4b8'], ['#ece0c8', '#e6d8b4']] }); scene.add(trees.group);
   const M4 = new THREE.Matrix4(), Q = new THREE.Quaternion(), UP = new THREE.Vector3(0, 1, 0), tc = new THREE.Color();

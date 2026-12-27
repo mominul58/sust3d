@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 
 export function buildLandmarks(X) {
-  const { Bag, C, B, col, add, canvas, tex, hAt, along, len, K, KL, grassT, lit, rnd, phone, inside, pts, circle, car, scene } = X;
+  const { Bag, C, B, col, add, canvas, tex, hAt, along, len, K, KL, grassT, lit, rnd, phone, inside, pts, circle, car, scene, logo } = X;
   const white = col('#dfe1de'), whiteD = col('#c3c7c6'), orange = col('#c8682f'), steel = col('#98a1a8'), dark = col('#2a3238'), green = col('#ffffff').set('#ffffff');
   const grassC = new THREE.Color(1.75, 2.15, 1.15), soilC = new THREE.Color(2.3, 1.45, .8);
 
@@ -54,7 +54,7 @@ export function buildLandmarks(X) {
     for (const u of [-.55, .55]) { const cc = circle(0, 0, .17, 10); cc.forEach((p, i) => { const q = cc[(i + 1) % 10]; poly(G.steel, [U(u + p[0], p[1], 0), U(u + q[0], q[1], 0), U(u + q[0], q[1], 7.2), U(u + p[0], p[1], 7.2)], steel); }); }
     for (const s of [-1, 1]) prism(G.con, rect(s * .8 - .27, -1.25, s * .8 + .27, .75), 0, rect(s * .8 - .27, -.55, s * .8 + .27, .5), 3.7, white);
     boxU(G.steel, -9.3, -.5, 8.3, -.3, 7.42, 9.42, dark);
-    const [k, g] = canvas(2048, 232); const face = (e) => { g.fillStyle = e ? '#000' : '#39444e'; g.fillRect(0, 0, 2048, 232); if (!e) for (let x = 0; x < 2048; x += 10) { g.fillStyle = x % 20 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.25)'; g.fillRect(x, 0, 5, 232); } g.fillStyle = '#f7f8f8'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 128px "Anek Bangla","Noto Sans Bengali",sans-serif'; g.fillText('শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, সিলেট', 1130, 128, 1740); g.font = '700 58px "Tinos","Times New Roman",serif'; g.fillText('SHAHJALAL UNIVERSITY OF SCIENCE AND TECHNOLOGY, SYLHET', 1130, 204, 1740); g.strokeStyle = '#e2b24a'; g.lineWidth = 11; g.beginPath(); g.arc(132, 116, 62, 0, 7); g.stroke(); };
+    const [k, g] = canvas(2048, 232); const face = (e) => { g.fillStyle = e ? '#000' : '#4e5a64'; g.fillRect(0, 0, 2048, 232); if (!e) for (let x = 0; x < 2048; x += 10) { g.fillStyle = x % 20 ? 'rgba(255,255,255,.05)' : 'rgba(0,0,0,.25)'; g.fillRect(x, 0, 5, 232); } g.fillStyle = '#f7f8f8'; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; g.font = '700 128px "Anek Bangla","Noto Sans Bengali",sans-serif'; g.fillText('শাহজালাল বিজ্ঞান ও প্রযুক্তি বিশ্ববিদ্যালয়, সিলেট', 1130, 128, 1740); g.font = '700 58px "Tinos","Times New Roman",serif'; g.fillText('SHAHJALAL UNIVERSITY OF SCIENCE AND TECHNOLOGY, SYLHET', 1130, 204, 1740); if (logo) { const h = 212, w = h * logo.width / logo.height; g.drawImage(logo, 132 - w / 2, 10, w, h); } };
     face(false); const [k2, g2] = canvas(2048, 232); g2.drawImage(k, 0, 0); face(true); const [k3, g3] = canvas(2048, 232); g3.drawImage(k, 0, 0);
     const m = new THREE.MeshLambertMaterial({ map: tex(k2), emissiveMap: tex(k3), emissive: 0xffffff, emissiveIntensity: 0 }); m.userData.k = 1.1; lit.push(m);
     for (const [v, r] of [[-.52, 0], [-.28, Math.PI]]) { const me = new THREE.Mesh(new THREE.PlaneGeometry(17.6, 2), m), p = U(-.5, v, 8.42); me.position.set(p[0], p[2], -p[1]); me.rotation.y = C.gateA - Math.PI / 2 + r; me.castShadow = false; scene.add(me); }
