@@ -1,4 +1,4 @@
-# SUST 3D campus
+# SUST 3D campus Map
 
 Interactive 3D map of Shahjalal University of Science and Technology, Sylhet, by Md. Mominul Islam (Department of GEE, SUST). A personal project, not an official university map.
 
